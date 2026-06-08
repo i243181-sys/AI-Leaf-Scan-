@@ -1,0 +1,12 @@
+.env
+.env.local
+.env.*.local
+node_modules
+uploads/*
+!uploads/.gitkeep
+logs
+dist
+build
+coverage
+*.db
+*.db-journal
