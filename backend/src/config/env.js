@@ -1,7 +1,10 @@
 import dotenv from "dotenv";
+import { fileURLToPath } from "url";
 import { z } from "zod";
 
-dotenv.config();
+const backendEnvPath = fileURLToPath(new URL("../../.env", import.meta.url));
+
+dotenv.config({ path: backendEnvPath });
 
 const optionalTrimmedString = z.preprocess(
   (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),

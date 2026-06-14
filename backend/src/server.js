@@ -1,11 +1,17 @@
 import { app } from "./app.js";
 import { env } from "./config/env.js";
-import { connectDatabase, disconnectDatabase } from "./config/database.js";
+import { connectDatabase, disconnectDatabase, isUsingMemoryDatabase } from "./config/database.js";
+import { seedDefaultDiseases } from "./services/diseaseService.js";
 
 let server;
 
 async function start() {
   await connectDatabase();
+
+  if (isUsingMemoryDatabase()) {
+    const diseases = await seedDefaultDiseases();
+    console.log(`Loaded ${diseases.length} default disease records in memory store`);
+  }
 
   server = app.listen(env.PORT, () => {
     console.log(`LeafScan AI backend running on port ${env.PORT}`);

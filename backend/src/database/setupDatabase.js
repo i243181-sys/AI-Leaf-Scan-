@@ -1,8 +1,13 @@
-import { disconnectDatabase } from "../config/database.js";
+import { disconnectDatabase, isUsingMemoryDatabase } from "../config/database.js";
 import { initializeUsefulDataStore } from "../repositories/usefulDataStore.js";
 
 initializeUsefulDataStore()
   .then(() => {
+    if (isUsingMemoryDatabase()) {
+      console.log("In-memory useful-data store is ready; MongoDB indexes were skipped");
+      return;
+    }
+
     console.log("MongoDB useful-data indexes are ready");
   })
   .catch((error) => {
@@ -13,4 +18,3 @@ initializeUsefulDataStore()
   .finally(async () => {
     await disconnectDatabase();
   });
-

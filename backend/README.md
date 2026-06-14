@@ -50,6 +50,14 @@ ROBOFLOW_OVERLAP=30
 
 For MongoDB Atlas, replace `MONGODB_URI` with your Atlas connection string.
 
+For quick local development without a MongoDB server, use:
+
+```env
+MONGODB_URI=memory://leafscan-dev
+```
+
+Memory mode is temporary and resets whenever the backend restarts. In development, if the default local MongoDB URI is unavailable, the backend will automatically use this memory store so the app can still run.
+
 Do not commit `.env`.
 
 ## Install And Run
@@ -141,4 +149,3 @@ Tests use a lightweight memory database mode (`MONGODB_URI=memory://leafscan-tes
 - Run `npm test`
 - Keep uploads outside a public web root
 - Treat local upload files as temporary
-
